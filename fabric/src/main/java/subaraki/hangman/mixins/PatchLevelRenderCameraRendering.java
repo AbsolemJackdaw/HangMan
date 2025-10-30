@@ -1,32 +1,32 @@
 package subaraki.hangman.mixins;
 
-import com.llamalad7.mixinextras.expression.Definition;
-import com.llamalad7.mixinextras.expression.Expression;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.llamalad7.mixinextras.sugar.Local;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.world.entity.Entity;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import subaraki.hangman.entity.CameraPlayerOnNoose;
+import subaraki.hangman.entity.NooseEntity;
+
+import java.util.List;
 
 @Mixin(LevelRenderer.class)
-public abstract class PatchLevelRenderCameraRendering {
+public class PatchLevelRenderCameraRendering {
 
-    @Shadow
-    @Final
-    private Minecraft minecraft;
+    @Inject(method = "Lnet/minecraft/client/renderer/LevelRenderer;renderEntities(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;Lnet/minecraft/client/Camera;Lnet/minecraft/client/DeltaTracker;Ljava/util/List;)V",
+            at = @At("HEAD"))
+    private void applyPatch(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource, Camera camera, DeltaTracker deltaTracker, List<Entity> entities, CallbackInfo ci) {
+        Minecraft minecraft = Minecraft.getInstance();
+        LocalPlayer player = minecraft.player;
 
-    @Definition(id = "LocalPlayer", type = LocalPlayer.class)
-    @Expression("? instanceof LocalPlayer")
-    @WrapOperation(method = "extractVisibleEntities", at = @At("MIXINEXTRAS:EXPRESSION"))
-    public boolean help(Object object, Operation<Boolean> original, @Local Camera camera, @Local Entity entity) {
-        var flag = original.call(object) && (object != minecraft.player || minecraft.player.isSpectator());
-        return flag;
+        if (player != null && player.getVehicle() instanceof NooseEntity && minecraft.getCameraEntity() instanceof CameraPlayerOnNoose)
+            entities.add(player);
     }
 }
