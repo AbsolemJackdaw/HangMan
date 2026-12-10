@@ -6,14 +6,14 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import subaraki.hangman.entity.EmptyEntityRenderer;
 import subaraki.hangman.mod.HangManCommon;
-import subaraki.hangman.registry.HangManEntity;
+import subaraki.hangman.registry.HangManForgeRegistries;
 
 @EventBusSubscriber(modid = HangManCommon.MODID, value = Dist.CLIENT)
 public class ClientSetupEvent {
 
     @SubscribeEvent
     public static void reg(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(HangManEntity.HANG_DUMMY.get(), EmptyEntityRenderer::new);
-        event.registerEntityRenderer(HangManEntity.CAMERA.get(), EmptyEntityRenderer::new);
+        event.registerEntityRenderer(HangManForgeRegistries.Entities.NOOSE_ENTITY_TYPE.get(), EmptyEntityRenderer::new);
+        event.registerEntityRenderer(HangManForgeRegistries.Entities.CAMERA_ENTITY_TYPE.get(), EmptyEntityRenderer::new);
     }
 }

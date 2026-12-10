@@ -9,6 +9,9 @@ import subaraki.hangman.mod.HangManCommon;
 public class HangManItem {
 
     public static void register() {
-        Registry.register(BuiltInRegistries.ITEM, HangManCommon.ITEM_KEY, new BlockItem(HangManBlock.NOOSE, new Item.Properties().setId(HangManCommon.ITEM_KEY)));
+        Registry.register(
+                BuiltInRegistries.ITEM,
+                HangManCommon.Keys.ITEM_KEY,
+                new BlockItem(HangManBlock.NOOSE, new Item.Properties().setId(HangManCommon.Keys.ITEM_KEY)));
     }
 }

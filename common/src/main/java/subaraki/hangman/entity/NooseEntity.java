@@ -132,7 +132,7 @@ public class NooseEntity extends Entity {
                     living.setXRot(45);
                 }
 
-                if (!e.hurtMarked && ((CommonConfigData.canHurtPlayer && e instanceof Player || CommonConfigData.canHurtEntity && EntityHangableListReader.has(e.getType()) && EntityHangableListReader.get(e.getType()).takesDamage()))) {
+                if (/*check if the entity isn't being hurt, hurtMarked got replaced with syncvelocity in 26.3*/!e.syncVelocity && ((CommonConfigData.canHurtPlayer && e instanceof Player || CommonConfigData.canHurtEntity && EntityHangableListReader.has(e.getType()) && EntityHangableListReader.get(e.getType()).takesDamage()))) {
                     e.hurt(HangManCommon.hangDmg(level()), e instanceof Player ? CommonConfigData.playerDMG : CommonConfigData.entityDMG);
                 }
             }

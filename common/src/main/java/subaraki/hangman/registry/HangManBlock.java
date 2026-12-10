@@ -9,6 +9,6 @@ public class HangManBlock {
     public static final NooseBlock NOOSE = new NooseBlock();
 
     public static void register() {
-        Registry.registerForHolder(BuiltInRegistries.BLOCK, HangManCommon.BLOCK_KEY, NOOSE);
+        Registry.registerForHolder(BuiltInRegistries.BLOCK, HangManCommon.Keys.BLOCK_KEY, NOOSE);
     }
 }

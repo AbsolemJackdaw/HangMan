@@ -4,6 +4,7 @@ import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import subaraki.hangman.entity.NooseEntity;
@@ -11,7 +12,7 @@ import subaraki.hangman.entity.NooseEntity;
 public class HangmanTests {
 
     public static void noosePoleTest(GameTestHelper helper) {
-        var hanged = helper.getEntities(EntityType.SKELETON);
+        var hanged = helper.getEntities(EntityTypes.SKELETON);
         byte sit = 0;
         byte stand = 0;
         if (hanged.size() == 2) {

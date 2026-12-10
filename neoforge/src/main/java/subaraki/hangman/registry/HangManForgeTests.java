@@ -1,6 +1,6 @@
 package subaraki.hangman.registry;
 
-public class HangManTests {
+public class HangManForgeTests {
 
     // Register our function for use
     //public static final DeferredRegister<Consumer<GameTestHelper>> TEST_REGISTRY = DeferredRegister.create(BuiltInRegistries.TEST_FUNCTION, HangManCommon.MODID);

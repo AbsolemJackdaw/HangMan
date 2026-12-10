@@ -14,7 +14,7 @@ public class EmptyEntityRenderer extends EntityRenderer<Entity, EntityRenderStat
     }
 
     @Override
-    public boolean shouldRender(Entity entity, Frustum frustum, double posX, double posY, double posZ) {
+    public boolean shouldRender(Entity entity, Frustum culler, double camX, double camY, double camZ, float partialTicks) {
         return true;
     }
 

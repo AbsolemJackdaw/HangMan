@@ -8,7 +8,7 @@ import subaraki.hangman.registry.HangManEntity;
 public class HangManClient extends HangManCommon implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        EntityRendererRegistry.register(HangManEntity.NOOSE, EmptyEntityRenderer::new);
-        EntityRendererRegistry.register(HangManEntity.CAMERA, EmptyEntityRenderer::new);
+        EntityRendererRegistry.register(HangManEntity.NOOSE_ENTITY_TYPE, EmptyEntityRenderer::new);
+        EntityRendererRegistry.register(HangManEntity.CAMERA_ENTITY_TYPE, EmptyEntityRenderer::new);
     }
 }
