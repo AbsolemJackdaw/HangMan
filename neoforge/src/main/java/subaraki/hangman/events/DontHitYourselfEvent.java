@@ -6,9 +6,9 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.InputEvent;
 import subaraki.hangman.entity.CameraPlayerOnNoose;
-import subaraki.hangman.mod.HangManCommon;
+import subaraki.hangman.mod.Constants;
 
-@EventBusSubscriber(modid = HangManCommon.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Constants.MODID, value = Dist.CLIENT)
 public class DontHitYourselfEvent {
 
     @SubscribeEvent

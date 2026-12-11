@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import subaraki.hangman.entity.CameraPlayerOnNoose;
 import subaraki.hangman.entity.NooseEntity;
-import subaraki.hangman.mod.HangManCommon;
+import subaraki.hangman.mod.Constants;
 import subaraki.hangman.util.EntityHangableListReader;
 
 public class NooseBlock extends Block {
@@ -46,7 +46,7 @@ public class NooseBlock extends Block {
     protected static final VoxelShape COLLISION_SIDE = Block.box(7.0D, -1.0D, 5.0D, 9.0D, 6.0D, 11.0D);
 
     public NooseBlock() {
-        super(Properties.of().setId(HangManCommon.Keys.BLOCK_KEY).noOcclusion().strength(1.0f).sound(SoundType.WOOL).isValidSpawn(NooseBlock::never).isRedstoneConductor(NooseBlock::never).isSuffocating(NooseBlock::never).isViewBlocking(NooseBlock::never));
+        super(Properties.of().setId(Constants.Keys.BLOCK_KEY).noOcclusion().strength(1.0f).sound(SoundType.WOOL).isValidSpawn(NooseBlock::never).isRedstoneConductor(NooseBlock::never).isSuffocating(NooseBlock::never).isViewBlocking(NooseBlock::never));
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(OCCUPIED, false).setValue(ATTACHED, false));
     }
 
@@ -122,7 +122,7 @@ public class NooseBlock extends Block {
         if (!player.isShiftKeyDown())
             if (player instanceof ServerPlayer serverPlayer && !state.getValue(OCCUPIED) && player.getUsedItemHand() == InteractionHand.MAIN_HAND) {
 
-                NooseEntity nooseEntity = new NooseEntity(BuiltInRegistries.ENTITY_TYPE.get(HangManCommon.Reslocs.NOOSE).get().value(), level, pos);
+                NooseEntity nooseEntity = new NooseEntity(BuiltInRegistries.ENTITY_TYPE.get(Constants.Reslocs.NOOSE).get().value(), level, pos);
                 level.addFreshEntity(nooseEntity);
                 player.startRiding(nooseEntity);
                 level.setBlock(pos, state.setValue(OCCUPIED, true), 3);
@@ -135,7 +135,7 @@ public class NooseBlock extends Block {
                             case SOUTH -> pos.south(3).below(1);
                             default -> pos.below(1).north(3);
                         };
-                CameraPlayerOnNoose camera = new CameraPlayerOnNoose(BuiltInRegistries.ENTITY_TYPE.get(HangManCommon.Reslocs.CAMERA).get().value(), level, pos);
+                CameraPlayerOnNoose camera = new CameraPlayerOnNoose(BuiltInRegistries.ENTITY_TYPE.get(Constants.Reslocs.CAMERA).get().value(), level, pos);
                 camera.setPos(cameraPos.getX() + 0.5, cameraPos.getY(), cameraPos.getZ() + 0.5);
                 camera.setXRot(-20f);
                 float yRotation = switch (state.getValue(FACING)) {
@@ -157,7 +157,7 @@ public class NooseBlock extends Block {
         if (!level.isClientSide()) {
             if (entity instanceof LivingEntity living && !(entity instanceof Player) && EntityHangableListReader.has(entity.getType())) {
                 if (state.getBlock() instanceof NooseBlock && !state.getValue(OCCUPIED) && !state.getValue(ATTACHED)) {
-                    NooseEntity noose = new NooseEntity(BuiltInRegistries.ENTITY_TYPE.get(HangManCommon.Reslocs.NOOSE).get().value(), level, pos);
+                    NooseEntity noose = new NooseEntity(BuiltInRegistries.ENTITY_TYPE.get(Constants.Reslocs.NOOSE).get().value(), level, pos);
                     if (living instanceof Mob mob && !mob.isPersistenceRequired())
                         mob.setPersistenceRequired();
                     level.addFreshEntity(noose);

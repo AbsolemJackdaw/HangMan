@@ -10,8 +10,7 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.EntityType;
-import subaraki.hangman.config.ConfigReader;
-import subaraki.hangman.mod.HangManCommon;
+import subaraki.hangman.mod.Constants;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -55,7 +54,8 @@ public class EntityHangableListReader extends SimplePreparableReloadListener<Arr
 
         for (Resource res : jsons) {
             try {
-                BufferedReader reader = res.openAsReader(); ;
+                BufferedReader reader = res.openAsReader();
+                ;
                 JsonElement je = gson.fromJson(reader, JsonElement.class);
                 JsonObject json = je.getAsJsonObject();
 
@@ -63,10 +63,10 @@ public class EntityHangableListReader extends SimplePreparableReloadListener<Arr
                     theJsonFiles.add(json);
                 }
             } catch (IOException e) {
-                HangManCommon.LOG.warn("************************************");
-                HangManCommon.LOG.warn("!*!*!*!*!");
-                HangManCommon.LOG.warn("resource {} couldn't be loaded", res);
-                HangManCommon.LOG.warn(e.getMessage());
+                Constants.LOG.warn("************************************");
+                Constants.LOG.warn("!*!*!*!*!");
+                Constants.LOG.warn("resource {} couldn't be loaded", res);
+                Constants.LOG.warn(e.getMessage());
             }
         }
         return theJsonFiles;
@@ -74,7 +74,6 @@ public class EntityHangableListReader extends SimplePreparableReloadListener<Arr
 
     @Override
     protected void apply(ArrayList<JsonObject> jsonFiles, ResourceManager resourceManager, ProfilerFiller profilerFiller) {
-        ConfigReader.reloadServer();
         if (!jsonFiles.isEmpty()) {
 
             Runnable run = () -> {

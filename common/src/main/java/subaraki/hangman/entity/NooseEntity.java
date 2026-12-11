@@ -26,8 +26,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import subaraki.hangman.blocks.NooseBlock;
-import subaraki.hangman.mod.CommonConfigData;
-import subaraki.hangman.mod.HangManCommon;
+import subaraki.hangman.config.Config;
+import subaraki.hangman.mod.Constants;
 import subaraki.hangman.util.EntityHangableListReader;
 
 public class NooseEntity extends Entity {
@@ -131,9 +131,10 @@ public class NooseEntity extends Entity {
                     }
                     living.setXRot(45);
                 }
-
-                if (/*check if the entity isn't being hurt, hurtMarked got replaced with syncvelocity in 26.3*/!e.syncVelocity && ((CommonConfigData.canHurtPlayer && e instanceof Player || CommonConfigData.canHurtEntity && EntityHangableListReader.has(e.getType()) && EntityHangableListReader.get(e.getType()).takesDamage()))) {
-                    e.hurt(HangManCommon.hangDmg(level()), e instanceof Player ? CommonConfigData.playerDMG : CommonConfigData.entityDMG);
+                /*check if the entity isn't being hurt, hurtMarked got replaced with syncvelocity in 26.3*/
+                if (!e.syncVelocity && ((Config.CAN_HURT_PLAYER && e instanceof Player ||
+                        Config.CAN_HURT_MOB && EntityHangableListReader.has(e.getType()) && EntityHangableListReader.get(e.getType()).takesDamage()))) {
+                    e.hurt(Constants.hangDmg(level()), e instanceof Player ? Config.PLAYER_DMG : Config.MOB_DMG);
                 }
             }
         }

@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import subaraki.hangman.entity.EmptyEntityRenderer;
 import subaraki.hangman.registry.HangManEntity;
 
-public class HangManClient extends HangManCommon implements ClientModInitializer {
+public class HangManClient extends Constants implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EntityRendererRegistry.register(HangManEntity.NOOSE_ENTITY_TYPE, EmptyEntityRenderer::new);

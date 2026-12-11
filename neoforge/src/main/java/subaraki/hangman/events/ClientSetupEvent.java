@@ -5,10 +5,10 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import subaraki.hangman.entity.EmptyEntityRenderer;
-import subaraki.hangman.mod.HangManCommon;
+import subaraki.hangman.mod.Constants;
 import subaraki.hangman.registry.HangManForgeRegistries;
 
-@EventBusSubscriber(modid = HangManCommon.MODID, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Constants.MODID, value = Dist.CLIENT)
 public class ClientSetupEvent {
 
     @SubscribeEvent

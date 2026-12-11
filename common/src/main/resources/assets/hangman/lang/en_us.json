@@ -1,5 +1,10 @@
 {
   "death.attack.hanging": "%1$s got strung up.",
   "block.hangman.noose": "Noose",
-  "item.hangman.noose": "Noose"
+  "item.hangman.noose": "Noose",
+  "config.title": "Left Hanging Config Options",
+  "config.player_dmg": "Damage received to players on a noose",
+  "config.mob_dmg": "Damage received to mobs on a noose",
+  "config.can_hurt_player": "Toggle to damage players",
+  "config.can_hurt_mob": "Toggle to damage mobs"
 }
